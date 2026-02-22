@@ -78,7 +78,7 @@
 
 		<div class="hidden sm:flex items-center justify-center gap-2 text-sm text-gray flex-1">
 			<a href="/" class="nav-link">Home</a>
-			<a href="/games/clicker" class="nav-link">Games</a>
+			<a href="/games" class="nav-link">Games</a>
 		</div>
 
 		<div class="hidden md:flex items-center gap-2">
@@ -143,13 +143,13 @@
 	<div
 		id="mobile-menu"
 		class={`md:hidden border-t border-border bg-bg transition-opacity duration-200 ${
-			menuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+			menuOpen ? 'opacity-100' : 'hidden opacity-0'
 		}`}
 		aria-hidden={!menuOpen}
 	>
 		<div class="max-w-nav mx-auto px-4 md:px-6 py-4 flex flex-col gap-3 text-gray">
 			<a href="/" class="nav-link" onclick={closeMenu}>Home</a>
-			<a href="/games/clicker" class="nav-link" onclick={closeMenu}>
+			<a href="/games" class="nav-link" onclick={closeMenu}>
 				Games
 			</a>
 			<a
