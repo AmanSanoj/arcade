@@ -1,1 +1,157 @@
+@config '../../tailwind.config.js';
 @import 'tailwindcss';
+
+@theme {
+	--color-accent: #2383e2;
+	--color-accent-dark: #1a6bbf;
+	--color-black: rgb(26 26 26);
+	--color-gray: rgb(120 119 116);
+	--color-gray-light: rgb(233 233 231);
+	--color-gray-dark: rgb(55 53 47);
+	--color-bg: rgb(255 255 255);
+	--color-border: rgb(233 233 231);
+
+	--font-family-sans: 'Rubik', ui-sans-serif, system-ui, sans-serif;
+	--font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace,
+		monospace;
+
+	--font-size-base: 20px;
+	--leading-relaxed: 1.7;
+	--leading-tight: 1.2;
+
+	--max-width-content: 720px;
+	--max-width-nav: 900px;
+	--max-width-hero: 1020px;
+	--max-width-bio: 520px;
+
+	--radius-control: 6px;
+	--radius-panel: 8px;
+	--radius-hero: 12px;
+
+	--shadow: 0 1px 3px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+[data-theme='dark'] {
+	--color-black: rgb(230 227 222);
+	--color-gray: rgb(155 154 151);
+	--color-gray-light: rgb(47 47 47);
+	--color-gray-dark: rgb(206 205 202);
+	--color-bg: rgb(25 25 25);
+	--color-border: rgb(47 47 47);
+	color-scheme: dark;
+}
+
+@layer base {
+	body {
+		@apply font-sans text-[16px] sm:text-lg lg:text-[20px] leading-[1.7] text-gray-dark bg-bg antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		@apply font-bold leading-tight text-black;
+	}
+
+	a {
+		@apply text-accent underline decoration-1 underline-offset-2 transition-colors duration-150;
+	}
+
+	*:focus-visible {
+		@apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg rounded-control;
+	}
+
+	.skip-link {
+		@apply sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-control;
+	}
+}
+
+@layer utilities {
+	.max-w-content {
+		max-width: var(--max-width-content);
+	}
+
+	.max-w-nav {
+		max-width: var(--max-width-nav);
+	}
+
+	.max-w-hero {
+		max-width: var(--max-width-hero);
+	}
+
+	.max-w-bio {
+		max-width: var(--max-width-bio);
+	}
+
+	.prose {
+		@apply max-w-content text-gray-dark;
+	}
+
+	.prose p {
+		@apply mb-4;
+	}
+
+	.prose.long-form p {
+		@apply mb-8;
+	}
+
+	.prose h2 {
+		@apply text-4xl mt-12 mb-4;
+	}
+
+	.prose h3 {
+		@apply text-3xl mt-8 mb-3;
+	}
+
+	.prose h4 {
+		@apply text-2xl mt-6 mb-2;
+	}
+
+	.prose ul,
+	.prose ol {
+		@apply ml-6 mb-4 space-y-2;
+	}
+
+	.prose ul {
+		@apply list-disc;
+	}
+
+	.prose ol {
+		@apply list-decimal;
+	}
+
+	.prose code {
+		@apply font-mono text-sm bg-gray-light/50 text-gray-dark px-1.5 py-0.5 rounded-control;
+	}
+
+	.prose pre {
+		@apply bg-gray-light/50 text-gray-dark p-4 rounded-control overflow-x-auto mb-4;
+	}
+
+	.prose pre code {
+		@apply bg-transparent p-0;
+	}
+
+	.prose blockquote {
+		@apply border-l-4 border-gray-light pl-4 italic text-gray my-4;
+	}
+
+	.prose img {
+		@apply w-full h-auto rounded-panel shadow my-8;
+	}
+
+	.link-fill {
+		background-image: linear-gradient(currentColor, currentColor);
+		background-position: 0 100%;
+		background-repeat: no-repeat;
+		background-size: 100% 0;
+		transition: background-size 200ms ease, color 200ms ease;
+	}
+
+	.link-fill:hover {
+		background-size: 100% 100%;
+		color: var(--color-bg);
+	}
+}
