@@ -1,8 +1,4 @@
-# Arcade
-
-![OG Image](https://repo-og-generator.vercel.app/arcade?description=Collection%20of%20classic%20browser-based%20minigames%20built%20with%20SvelteKit.&scale=2)
-
-A suite of interactive, browser-based games including Breakout, Snake, Pong, and more. This project provides a complete arcade experience configured with SvelteKit and optimized for Cloudflare Workers.
+![OG Image](https://repo-og-generator.vercel.app/arcade?description=A%20suite%20of%20interactive%2C%20browser-based%20games%20configured%20with%20SvelteKit%20and%20optimized%20for%20Cloudflare%20Workers.&scale=2)
 
 ## Index
 - [Features](#features)
@@ -21,20 +17,57 @@ A suite of interactive, browser-based games including Breakout, Snake, Pong, and
 ## Project Structure
 ```text
 .
-├── src/
-│   ├── lib/                  # Shared game logic and stores
-│   ├── routes/               # SvelteKit pages
-│   │   ├── breakout/         # Breakout game route
-│   │   ├── clicker/          # Clicker game route
-│   │   ├── dash/             # Dash game route
-│   │   ├── pong/             # Pong game route
-│   │   ├── snake/            # Snake game route
-│   │   └── spaceshooter/     # Space Shooter game route
-│   └── app.html              # Main HTML entry
-├── static/                   # Static assets
-├── svelte.config.js          # Svelte configuration
-├── tsconfig.json             # TypeScript settings
-└── wrangler.jsonc            # Cloudflare Workers config
+├── .gitignore
+├── .npmrc
+├── .prettierignore
+├── .prettierrc
+├── .vscode
+│   └── settings.json
+├── README.md
+├── bun.lock
+├── eslint.config.js
+├── package-lock.json
+├── package.json
+├── src
+│   ├── app.d.ts
+│   ├── app.html
+│   ├── hooks.server.ts
+│   ├── lib
+│   │   ├── assets
+│   │   │   └── favicon.svg
+│   │   ├── games.ts
+│   │   ├── index.ts
+│   │   └── stores.js
+│   ├── routes
+│   │   ├── +layout.svelte
+│   │   ├── +page.svelte
+│   │   ├── breakout
+│   │   │   ├── +page.js
+│   │   │   └── +page.svelte
+│   │   ├── clicker
+│   │   │   ├── +page.js
+│   │   │   └── +page.svelte
+│   │   ├── dash
+│   │   │   ├── +page.js
+│   │   │   └── +page.svelte
+│   │   ├── games
+│   │   │   └── +page.svelte
+│   │   ├── layout.css
+│   │   ├── pong
+│   │   │   └── +page.svelte
+│   │   ├── snake
+│   │   │   ├── +page.js
+│   │   │   └── +page.svelte
+│   │   └── spaceshooter
+│   │       └── +page.svelte
+│   └── worker-configuration.d.ts
+├── static
+│   └── .assetsignore
+├── svelte.config.js
+├── tailwind.config.js
+├── tsconfig.json
+├── vite.config.ts
+└── wrangler.jsonc
 ```
 The codebase uses a standard SvelteKit layout. Shared state and utilities are kept in `src/lib`, while the minigames are separated into individual routes under `src/routes`.
 
